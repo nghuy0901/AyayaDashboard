@@ -1,6 +1,7 @@
 import asyncio
 import os
 import functools
+import time
 import update
 
 from dotenv import load_dotenv
@@ -47,6 +48,8 @@ SETTINGS: Settings = Settings()
 
 app = Quart(__name__)
 app.secret_key = SETTINGS.secret_key
+# Busts Cloudflare's 12h cache of static JS/CSS on every restart/deploy.
+app.jinja_env.globals["asset_version"] = str(int(time.time()))
 
 babel = Babel(app)
 babel.init_app(app, locale_selector=get_locale)
