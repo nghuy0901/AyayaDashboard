@@ -1255,6 +1255,11 @@ dialog {
 			.btn.submit.red {
 				background-color: var(--red);
 			}
+			.btn.submit.discord {
+				background-color: #5865f2;
+				color: #fff;
+				text-decoration: none;
+			}
 			.btn.close {
 				color: #cc8889;
 				&:hover {

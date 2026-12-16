@@ -495,6 +495,32 @@ function buildModalHtml(data) {
     `
 }
 
+// Discord is the only login method; the button hits /login which redirects to Discord OAuth.
+function showLoginModal() {
+    if ($('.modal-background[data-id="login"]').length) return
+    closeAllModals()
+    $("html").append(`
+        <div class="modal-background" data-id="login">
+            <div class="modal-container">
+                <div class="header">
+                    <div class="top">
+                        <div class="icon-background">
+                            <span class="material-symbols-outlined icon filled">lock</span>
+                        </div>
+                        <span class="material-symbols-outlined close clickable">close</span>
+                    </div>
+                    <h2 class="title">${localeTexts.login.title}</h2>
+                    <p class="description">${localeTexts.login.description}</p>
+                </div>
+                <div class="footer">
+                    <div class="btn close">${localeTexts.cancel}</div>
+                    <a class="btn submit discord" href="/login"><i class="fa-brands fa-discord"></i>&nbsp;${localeTexts.login.discord}</a>
+                </div>
+            </div>
+        </div>
+    `)
+}
+
 function buildShortcutsModalHtml() {
     const shortcuts = [
         {

@@ -1002,7 +1002,7 @@ const methods = {
 
 class Player {
     constructor() {
-        // Guests browse the UI without a socket; send() redirects them to login.
+        // Guests browse the UI without a socket; send() opens the login modal.
         if (!isGuest) {
             this.socket = new Socket(
                 this,
@@ -1129,7 +1129,7 @@ class Player {
     }
 
     send(payload) {
-        if (isGuest) return void (window.location.href = "/login");
+        if (isGuest) return showLoginModal();
         this.socket.send(payload);
     }
 

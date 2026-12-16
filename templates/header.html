@@ -60,7 +60,7 @@
                     {% if user %}
                     <a href="logout" class="logout-link"><span class="material-symbols-outlined">logout</span>{{ _("Logout") }}</a>
                     {% else %}
-                    <a href="login"><span class="material-symbols-outlined">login</span>{{ _("Login") }}</a>
+                    <a href="/login" onclick="showLoginModal(); return false"><span class="material-symbols-outlined">login</span>{{ _("Login") }}</a>
                     {% endif %}
                 </li>
             </ul>
