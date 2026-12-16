@@ -29,7 +29,7 @@ ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 ASSETS_DIR = os.path.join(ROOT_DIR, "assets")
 
 # Getting the GeoLite Database from https://github.com/P3TERX/GeoLite.mmdb
-GEODB_URL = "https://git.io/GeoLite2-Country.mmdb"
+GEODB_URL = "https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-Country.mmdb"  # git.io is dead
 GEODB_PATH = "geolite_db/GeoLite2-City.mmdb"
 
 # SCSS paths
@@ -175,6 +175,9 @@ def check_version(current_version: str) -> bool:
     return current_version_tuple >= target_version_tuple
 
 def _check_country_with_ip_sync(address: str) -> Optional[records.Country]:
+    # Country only picks the default language; a missing DB must not 500 the page.
+    if not os.path.exists(GEODB_PATH):
+        return None
     with database.Reader(GEODB_PATH) as reader:
         try:
             response = reader.country(address)
