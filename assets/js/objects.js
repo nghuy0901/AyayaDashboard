@@ -1002,13 +1002,16 @@ const methods = {
 
 class Player {
     constructor() {
-        this.socket = new Socket(
-            this,
-            `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.hostname
-            }:${window.location.port}/ws_user`
-        );
-        this.socket.connect(this);
-        this.socket.addMessageListener((msg) => this.handleMessage(msg));
+        // Guests browse the UI without a socket; send() redirects them to login.
+        if (!isGuest) {
+            this.socket = new Socket(
+                this,
+                `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.hostname
+                }:${window.location.port}/ws_user`
+            );
+            this.socket.connect(this);
+            this.socket.addMessageListener((msg) => this.handleMessage(msg));
+        }
         this.tm = new ToastManager(this);
         this.timer = new Timer(() => this.updateTime(), 1000);
         this.userId = null;
@@ -1126,6 +1129,7 @@ class Player {
     }
 
     send(payload) {
+        if (isGuest) return void (window.location.href = "/login");
         this.socket.send(payload);
     }
 

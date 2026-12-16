@@ -91,10 +91,11 @@ async def health():
 
 @app.route("/", methods=["GET"])
 async def home():
+    # Guests (no/expired token) get the UI with user=None; login is asked on first action.
     token = session.get("discord_token", None)
     if not token:
-        return redirect(url_for('login'))
-    
+        return await render_template("index.html", user=None, languages=LANGUAGES)
+
     user = UserPool.get(token=token)
 
     forwarded_for = request.headers.get('X-Forwarded-For')
@@ -108,7 +109,7 @@ async def home():
             resp["country"] = country
             user = UserPool.add(resp)
         else:
-            return redirect(url_for('login'))
+            session.pop("discord_token", None)
 
     else:
         user.country = country
@@ -152,8 +153,7 @@ async def callback():
     return redirect(url_for("home"))
 
 @app.route('/language/<language>')
-@login_required
-async def set_language(user: User, language = None):
+async def set_language(language = None):
     if language in LANGUAGES:
         session["language_code"] = language
     return redirect(url_for('home'))

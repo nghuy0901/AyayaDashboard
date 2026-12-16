@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ session.get('language_code', user.language_code) }}">
+<html lang="{{ session.get('language_code', user.language_code if user else 'en') }}">
     <head>
         <meta charset="UTF-16" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,7 +39,7 @@
         />
 
         <script>
-            // const userId = "{{ user.id }}";
+            const isGuest = {{ 'false' if user else 'true' }};
             const localeTexts = {
                 cancel: "{{ _('Cancel') }}",
                 confirm: "{{ _('Confirm') }}",
@@ -236,7 +236,7 @@
             {% include "header.html" %} {% include "menu.html" %}
             <div id="menu-overlay" class="mobile-overlay"></div>
             <div class="main-container">
-                <div class="warning-bar">
+                <div class="warning-bar"{% if not user %} style="display: none"{% endif %}>
                     <div class="loader" style="width: 14px"></div>
                     <p>{{ _("Some errors occurred and the dashboard could not be connected") }}</p>
                 </div>
@@ -377,7 +377,7 @@
                             </div>
                             <div class="select-container">
                                 <div class="selected-container">
-                                    <p>{{ languages.get(session.get('language_code', user.language_code), {}).get('name', '') }}</p>
+                                    <p>{{ languages.get(session.get('language_code', user.language_code if user else 'en'), {}).get('name', '') }}</p>
                                     <span class="material-symbols-outlined">keyboard_arrow_up</span>
                                 </div>
                                 <div class="options">

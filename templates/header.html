@@ -46,7 +46,7 @@
 
     <div class="user-menu-container">
         <div class="user-avatar" id="toggle-user-menu">
-            <img src="{{ user.avatar.url }}" alt />
+            {% if user %}<img src="{{ user.avatar.url }}" alt />{% else %}<span class="material-symbols-outlined" style="font-size: 2.5rem">account_circle</span>{% endif %}
         </div>
         <div class="panel user-menu-panel" id="user-menu">
             <ul>
@@ -57,7 +57,11 @@
                     <a href="https://discord.gg/wRCgB7vBQv" target="_blank"><span class="material-symbols-outlined">help</span>{{ _("Help") }}</a>
                 </li>
                 <li>
+                    {% if user %}
                     <a href="logout" class="logout-link"><span class="material-symbols-outlined">logout</span>{{ _("Logout") }}</a>
+                    {% else %}
+                    <a href="login"><span class="material-symbols-outlined">login</span>{{ _("Login") }}</a>
+                    {% endif %}
                 </li>
             </ul>
         </div>
