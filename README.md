@@ -3,8 +3,8 @@
 </a>
 
 
-# Vocard Dashboard
-Vocard Dashboard is a web-based user interface that allows users to control the [Vocard music bot](https://github.com/ChocoMeow/Vocard) directly from their browser. With this dashboard, you can easily manage music playback, create playlists, and interact with the bot in a user-friendly way.
+# Ayaya Dashboard
+Ayaya Dashboard is a web-based user interface that allows users to control the Ayaya music bot directly from their browser. With this dashboard, you can easily manage music playback, create playlists, and interact with the bot in a user-friendly way.
 
 ## Features
 - **Music Playback Control**: Play, pause, skip, and stop music directly from the dashboard.
@@ -18,10 +18,10 @@ Vocard Dashboard is a web-based user interface that allows users to control the 
 
 ## Requirements
 * [Python 3.11+](https://www.python.org/downloads/)
-* [Vocard Bot (Requires 2.7.0+)](https://github.com/ChocoMeow/Vocard)
+* Ayaya Bot
 
 ## Setup
-Please see the [Setup Page](https://docs.vocard.xyz/latest/dashboard/setup) in the docs to run this bot yourself!
+Runs via `docker-compose.yml` in the Ayaya repo (service `ayaya-dashboard`).
 
 ## Need Help?
-Join the [Vocard Support Discord](https://discord.gg/wRCgB7vBQv) for help or questions.
+Join the [Ayaya Discord](https://discord.gg/p4FZUgkDsP) for help or questions.

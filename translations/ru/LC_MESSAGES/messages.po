@@ -503,8 +503,8 @@ msgid "Duplicate Track"
 msgstr "Дублирующий трек"
 
 #: templates/index.html:173
-msgid "Toggle Vocard to prevent duplicate songs from queuing."
-msgstr "Переключает Vocard для предотвращения добавления дублирующих песен в очередь."
+msgid "Toggle Ayaya to prevent duplicate songs from queuing."
+msgstr "Переключает Ayaya для предотвращения добавления дублирующих песен в очередь."
 
 #: templates/index.html:176
 msgid "Silent Message"

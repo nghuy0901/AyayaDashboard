@@ -5,7 +5,7 @@ ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 __version__ = "v2.0.3"
 
 GITHUB_API_URL = "https://api.github.com/repos/ChocoMeow/Vocard-Dashboard/releases/latest"
-VOCARD_DASHBOARD_URL = "https://github.com/ChocoMeow/Vocard-Dashboard/archive/"
+UPSTREAM_URL = "https://github.com/ChocoMeow/Vocard-Dashboard/archive/"
 IGNORE_FILES = ["settings.json", "logs"]
 
 class bcolors:
@@ -41,8 +41,8 @@ def download_file(version=None):
         BytesIO: the downloaded zip file.
     """
     version = version if version else check_version()
-    print(f"Downloading Vocard Dashboard version: {version}")
-    response = requests.get(VOCARD_DASHBOARD_URL + version + ".zip")
+    print(f"Downloading Ayaya Dashboard version: {version}")
+    response = requests.get(UPSTREAM_URL + version + ".zip")
     if response.status_code == 404:
         print(f"{bcolors.FAIL}Warning: Version not found!{bcolors.ENDC}")
         exit()
@@ -88,11 +88,11 @@ def install(response, version):
 
 def parse_args():
     """Parse command line arguments."""
-    parser = argparse.ArgumentParser(description='Update script for Vocard Dashboard.')
-    parser.add_argument('-c', '--check', action='store_true', help='Check the current version of the Vocard Dashboard')
-    parser.add_argument('-v', '--version', type=str, help='Install the specified version of the Vocard Dashboard')
-    parser.add_argument('-l', '--latest', action='store_true', help='Install the latest version of the Vocard Dashboard from Github')
-    parser.add_argument('-b', '--beta', action='store_true', help='Install the beta version of the Vocard Dashboard from Github')
+    parser = argparse.ArgumentParser(description='Update script for Ayaya Dashboard.')
+    parser.add_argument('-c', '--check', action='store_true', help='Check the current version of the Ayaya Dashboard')
+    parser.add_argument('-v', '--version', type=str, help='Install the specified version of the Ayaya Dashboard')
+    parser.add_argument('-l', '--latest', action='store_true', help='Install the latest version of the Ayaya Dashboard from Github')
+    parser.add_argument('-b', '--beta', action='store_true', help='Install the beta version of the Ayaya Dashboard from Github')
     return parser.parse_args()
 
 def main():

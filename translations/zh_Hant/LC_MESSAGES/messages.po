@@ -477,8 +477,8 @@ msgid "Duplicate Track"
 msgstr "重複曲目"
 
 #: templates/index.html:173
-msgid "Toggle Vocard to prevent duplicate songs from queuing."
-msgstr "切換 Vocard 以防止重複歌曲進入隊列。"
+msgid "Toggle Ayaya to prevent duplicate songs from queuing."
+msgstr "切換 Ayaya 以防止重複歌曲進入隊列。"
 
 #: templates/index.html:176
 msgid "Silent Message"

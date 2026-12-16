@@ -1,6 +1,6 @@
-# Polish translations for Vocard-Dashboard.
+# Polish translations for Ayaya-Dashboard.
 # Copyright (C) 2025 ORGANIZATION
-# This file is distributed under the same license as the Vocard-Dashboard
+# This file is distributed under the same license as the Ayaya-Dashboard
 # project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
 #
@@ -499,7 +499,7 @@ msgid "Duplicate Track"
 msgstr "Zduplikowane utwory"
 
 #: templates/index.html:173
-msgid "Toggle Vocard to prevent duplicate songs from queuing."
+msgid "Toggle Ayaya to prevent duplicate songs from queuing."
 msgstr "Zapobiega umieszczaniu zduplikowanych utworów w kolejce"
 
 #: templates/index.html:176

@@ -502,9 +502,9 @@ msgid "Duplicate Track"
 msgstr "Pista Duplicada"
 
 #: templates/index.html:173
-msgid "Toggle Vocard to prevent duplicate songs from queuing."
+msgid "Toggle Ayaya to prevent duplicate songs from queuing."
 msgstr ""
-"Activa/desactiva Vocard para evitar que canciones duplicadas se agreguen "
+"Activa/desactiva Ayaya para evitar que canciones duplicadas se agreguen "
 "a la cola."
 
 #: templates/index.html:176

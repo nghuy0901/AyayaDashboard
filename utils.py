@@ -82,7 +82,7 @@ def setup_logging(log_settings: Dict[str, Any]):
 
         # Create a file handler
         file_handler = TimedRotatingFileHandler(
-            filename=f'{log_path}/vocard.log', 
+            filename=f'{log_path}/ayaya.log', 
             encoding="utf-8", 
             backupCount=log_settings.get("max-history", 30), 
             when="d"
